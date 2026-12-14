@@ -45,8 +45,8 @@ public class Database {
     """);
   }
 
-  public int addReading(final Sensor sensor, final float reading) throws SQLException {
-    this.addReading.setString(1, sensor.toString());
+  public int addReading(final String sensor, final float reading) throws SQLException {
+    this.addReading.setString(1, sensor);
     this.addReading.setFloat(2, reading);
 
     this.updateDaily(sensor, reading);
@@ -54,8 +54,8 @@ public class Database {
     return this.addReading.executeUpdate();
   }
 
-  private void updateDaily(final Sensor sensor, final float reading) throws SQLException {
-    this.fetchDaily.setString(1, sensor.name());
+  private void updateDaily(final String sensor, final float reading) throws SQLException {
+    this.fetchDaily.setString(1, sensor);
     this.fetchDaily.setDate(2, Date.valueOf(LocalDate.now()));
 
     try(final ResultSet results = this.fetchDaily.executeQuery()) {
@@ -80,7 +80,7 @@ public class Database {
         if(update) {
           this.updateDaily.setFloat(1, high);
           this.updateDaily.setFloat(2, low);
-          this.updateDaily.setString(3, sensor.name());
+          this.updateDaily.setString(3, sensor);
           this.updateDaily.setDate(4, Date.valueOf(LocalDate.now()));
 
           if(this.updateDaily.executeUpdate() == 0) {
@@ -89,7 +89,7 @@ public class Database {
         }
       } else {
         this.addDaily.setDate(1, Date.valueOf(LocalDate.now()));
-        this.addDaily.setString(2, sensor.name());
+        this.addDaily.setString(2, sensor);
         this.addDaily.setFloat(3, reading);
         this.addDaily.setFloat(4, reading);
 

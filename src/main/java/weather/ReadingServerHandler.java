@@ -32,15 +32,8 @@ public class ReadingServerHandler extends ChannelInboundHandlerAdapter {
           continue;
         }
 
-        final Sensor sensor;
+        final String sensor = split[0];
         final float reading;
-
-        try {
-          sensor = Sensor.valueOf(split[0]);
-        } catch(final IllegalArgumentException e) {
-          this.logMalformed("Invalid sensor", input);
-          continue;
-        }
 
         try {
           reading = Float.parseFloat(split[1]);

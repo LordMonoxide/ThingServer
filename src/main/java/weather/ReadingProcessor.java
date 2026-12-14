@@ -14,7 +14,7 @@ public class ReadingProcessor {
     this.db = db;
   }
 
-  public void handleReading(final Sensor sensor, final float reading) {
+  public void handleReading(final String sensor, final float reading) {
     try {
       final int rowsAffected = this.db.addReading(sensor, reading);
 
