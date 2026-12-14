@@ -90,7 +90,7 @@ public class Database {
   }
 
   private SensorId getSensorId(final String sensorAggregateName) throws SQLException {
-    final String[] parts = sensorAggregateName.split(":");
+    final String[] parts = sensorAggregateName.split("_");
     final String sensorName = parts[0];
     final String sensorType = parts[1];
 
