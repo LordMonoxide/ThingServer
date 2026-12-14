@@ -30,5 +30,5 @@ CREATE TABLE daily (
     high FLOAT NOT NULL,
     low FLOAT NOT NULL,
     CONSTRAINT idx_date_sensor UNIQUE (date, sensor_id),
-    CONSTRAINT fk_readings_sensor FOREIGN KEY (sensor_id) REFERENCES sensor_names(id) ON DELETE RESTRICT ON UPDATE CASCADE
+    CONSTRAINT fk_daily_sensor FOREIGN KEY (sensor_id) REFERENCES sensor_names(id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
