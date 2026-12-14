@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# die on errors
+set -e
+
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+cd "$SCRIPT_DIR"
+
+if [[ $(pwd) == *":"* ]]; then
+  echo "Java cannot launch with a colon (:) in the path. Please rename the directory."
+  echo "Current directory: $(pwd)"
+  read -p "Press return to exit"
+  exit 1;
+fi
+
+java --add-opens java.base/java.util=ALL-UNNAMED --add-exports java.base/jdk.internal.misc=ALL-UNNAMED --enable-native-access=ALL-UNNAMED -cp "WeatherServer-1.0-SNAPSHOT.jar:@libs@" readfoss.Main
+read -p "Press return to exit"

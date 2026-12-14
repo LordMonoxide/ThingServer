@@ -1,3 +1,5 @@
+import org.apache.tools.ant.filters.ReplaceTokens
+
 plugins {
   id 'java'
 }
@@ -29,14 +31,29 @@ jar {
   }
 }
 
-task clearOutput(type: Delete) {
+tasks.register('clearOutput', Delete) {
   delete layout.buildDirectory.dir("libs/libs")
   delete layout.buildDirectory.file("libs/**")
 }
 
-task copyLibs(type: Copy) {
+tasks.register('copyLibs', Copy) {
   from configurations.compileClasspath + configurations.runtimeClasspath
   into layout.buildDirectory.dir("libs/libs")
 }
 
-jar.dependsOn(clearOutput, copyLibs)
+tasks.register('copySupportFiles', Copy) {
+  into layout.buildDirectory.dir("libs")
+
+  into(".") {
+    final var archives = configurations.compileClasspath + configurations.runtimeClasspath
+    final var libs = "libs/" + archives*.name.join(":libs/")
+
+    from('launch') {
+      filter(ReplaceTokens, tokens: [libs: libs])
+    }
+
+    from 'log4j2.xml'
+  }
+}
+
+jar.dependsOn(clearOutput, copyLibs, copySupportFiles)
