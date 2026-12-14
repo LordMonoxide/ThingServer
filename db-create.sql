@@ -8,6 +8,8 @@ CREATE USER IF NOT EXISTS 'weather'@'localhost' IDENTIFIED BY 'weather';
 
 GRANT ALL PRIVILEGES ON weather.* TO 'weather'@'localhost';
 
+USE weather;
+
 CREATE TABLE daily (
     date DATE NOT NULL,
     sensor CHAR(20) NOT NULL,
