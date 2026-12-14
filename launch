@@ -13,5 +13,5 @@ if [[ $(pwd) == *":"* ]]; then
   exit 1;
 fi
 
-java --add-opens java.base/java.util=ALL-UNNAMED --add-exports java.base/jdk.internal.misc=ALL-UNNAMED --enable-native-access=ALL-UNNAMED -cp "WeatherServer-1.0-SNAPSHOT.jar:@libs@" readfoss.Main
+java --add-opens java.base/java.util=ALL-UNNAMED --add-exports java.base/jdk.internal.misc=ALL-UNNAMED --enable-native-access=ALL-UNNAMED -cp "WeatherServer-1.0-SNAPSHOT.jar:@libs@" weather.Server
 read -p "Press return to exit"
